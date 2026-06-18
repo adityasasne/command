@@ -1,1 +1,6 @@
 New-NetFirewallRule -DisplayName "Open Port 445" -Direction Inbound -Protocol TCP -LocalPort 445 -Action Allow
+
+Set-Service -Name RemoteRegistry -StartupType Automatic
+Start-Service -Name RemoteRegistry
+
+New-NetFirewallRule -DisplayName "Allow RPC 135" -Direction Inbound -Protocol TCP -LocalPort 135 -Action Allow
